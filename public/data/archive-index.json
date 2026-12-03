@@ -350,6 +350,37 @@
   },
   {
     "id": "archive-14",
+    "slug": "kim250601slmsimulation",
+    "title": "Natural Language-Driven Ultrasonic Simulation with Multi-Agent Validation via Small Language Models",
+    "date": "2025-06-01",
+    "category": "Paper",
+    "tags": [
+      "Small_Language_Model",
+      "Multi-Agent",
+      "Ground_AI",
+      "Self-Review",
+      "Ultrasonic_Simulation",
+      "SimNDT",
+      "Natural_Language_Commands",
+      "Text-Based_Control",
+      "NDT"
+    ],
+    "authors": [
+      "Soyeon Kim",
+      "Yonggyun Yu",
+      "Hogeon Seo"
+    ],
+    "source": "http://dx.doi.org/10.7779/JKSNT.2025.45.3.215",
+    "country": "Republic of Korea",
+    "institute": "Korea Atomic Energy Research Institute; University of Science & Technology",
+    "correspondingAuthor": "Hogeon Seo",
+    "abstract": "GUI와 스크립트에 의존하던 초음파 시뮬레이션(SimNDT)의 기능을 모듈로 나누고, 오프라인에서 동작하는 소형언어모델(Qwen3-8B)이 자연어 명령 한 줄로 설정·실행·결과 수집까지 수행하는 텍스트 기반 오케스트레이션 구조를 제안\n출력이 규격에서 벗어나면 추가 에이전트가 다시 생성하도록 하는 Ground AI 자기검토·다중 에이전트 검증 계층을 적용\n1,000회 반복 실험에서 단일 에이전트의 평균 성공률은 92%였으며, 자기검증과 다중 에이전트 재생성으로 시나리오 생성 오류가 줄어듦을 보고",
+    "TLDR": "GUI와 스크립트에 의존하던 초음파 시뮬레이션(SimNDT)의 기능을 모듈로 나누고, 오프라인에서 동작하는 소형언어모델(Qwen3-8B)이 자연어 명령 한 줄로 설정·실행·결과 수집까지 수행하는 텍스트 기반 오케스트레이션 구조를 제안\n출력이 규격에서 벗어나면 추가 에이전트가 다시 생성하도록 하는 Ground AI 자기검토·다중 에이전트 검증 계층을 적용\n1,000회 반복 실험에서 단일 에이전트의 평균 성공률은 92%였으며, 자기검증과 다중 에이전트 재생성으로 시나리오 생성 오류가 줄어듦을 보고",
+    "type": "Paper",
+    "language": null
+  },
+  {
+    "id": "archive-15",
     "slug": "lee240415sleepyco",
     "title": "SleePyCo: Automatic sleep scoring with feature pyramid and contrastive learning",
     "date": "2024-04-15",
@@ -381,7 +412,7 @@
     "language": "English"
   },
   {
-    "id": "archive-15",
+    "id": "archive-16",
     "slug": "lee250219vibecoding",
     "title": "바이브 코딩: 안드레이 카르파티가 제시한 자연어 기반 AI 코딩 패러다임",
     "date": "2025-02-19",
@@ -407,7 +438,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-16",
+    "id": "archive-17",
     "slug": "lee250421restoration",
     "title": "Restoration of multi-channel signal loss using autoencoder with recursive input strategy",
     "date": "2025-04-21",
@@ -441,7 +472,72 @@
     "language": "English"
   },
   {
-    "id": "archive-17",
+    "id": "archive-18",
+    "slug": "lee250601uncertainty",
+    "title": "Uncertainty Analysis of Multi-Channel Signal Restoration Using Autoencoders through Multi-Model Evaluation",
+    "date": "2025-06-01",
+    "category": "Paper",
+    "tags": [
+      "Autoencoder",
+      "Multi-Channel",
+      "Signal_Restoration",
+      "Model_Uncertainty",
+      "Uncertainty_Evaluation",
+      "Multi-Model_Evaluation",
+      "ETTh1",
+      "RMSE",
+      "ICC"
+    ],
+    "authors": [
+      "Jaejun Lee",
+      "Yohan Lee",
+      "Hogeon Seo"
+    ],
+    "source": "http://dx.doi.org/10.7779/JKSNT.2025.45.3.222",
+    "country": "Republic of Korea",
+    "institute": "Korea Atomic Energy Research Institute; University of Science & Technology",
+    "correspondingAuthor": null,
+    "abstract": "다채널 신호 복원 모델을 단일 모델의 평균 점수로만 평가하면 모델 자체의 불확실성을 놓친다는 문제를 제기\n독립적으로 학습한 오토인코더 30개로 ETTh1 데이터셋의 6개 채널 완전 소실 상황을 모사하고, RMSE·ICC·표준편차로 복원 결과를 평가\n채널에 따라 복원 성능이 뚜렷하게 갈리고, 신호가 급변하는 구간에서 모델 간 예측 편차가 커지며, 같은 구조의 모델도 초기값에 따라 결과가 달라짐을 확인",
+    "TLDR": "다채널 신호 복원 모델을 단일 모델의 평균 점수로만 평가하면 모델 자체의 불확실성을 놓친다는 문제를 제기\n독립적으로 학습한 오토인코더 30개로 ETTh1 데이터셋의 6개 채널 완전 소실 상황을 모사하고, RMSE·ICC·표준편차로 복원 결과를 평가\n채널에 따라 복원 성능이 뚜렷하게 갈리고, 신호가 급변하는 구간에서 모델 간 예측 편차가 커지며, 같은 구조의 모델도 초기값에 따라 결과가 달라짐을 확인",
+    "type": "Paper",
+    "language": null
+  },
+  {
+    "id": "archive-19",
+    "slug": "lee260901pinnoptimization",
+    "title": "Optimization behavior in Physics-Informed Neural Networks: Diagnostic analysis of PDE formulations",
+    "date": "2026-09-01",
+    "category": "Paper",
+    "tags": [
+      "PINN",
+      "Physics-Informed_Neural_Networks",
+      "SciML",
+      "Optimization",
+      "PDE_Formulation",
+      "Mixed_Formulation",
+      "Energy-Based_Formulation",
+      "Loss_Balancing",
+      "Ill-Conditioning",
+      "Fluid_Dynamics",
+      "Porous_Media",
+      "Solid_Mechanics"
+    ],
+    "authors": [
+      "Jaejun Lee",
+      "Yohan Lee",
+      "Hogeon Seo"
+    ],
+    "source": "https://www.sciencedirect.com/science/article/pii/S0045782526003439",
+    "country": null,
+    "institute": null,
+    "correspondingAuthor": null,
+    "abstract": "PINN에서 연립 편미분방정식을 다루기 쉽게 하려고 보조 변수를 도입하거나 변분(에너지) 형태로 바꾸는 선택이 학습 최적화에 어떤 영향을 주는지 진단적으로 분석\n유체역학, 불균질 다공성 매질, 고체역학 문제를 대상으로 기본(primitive)·혼합(mixed)·에너지 기반 정식화를 비교\n최적화 거동이 지배방정식의 수학적 구조와 밀접하게 연결되며, 손실 가중치 조정만으로는 정식화가 가진 구조적 악조건을 해소하지 못할 수 있음을 보임",
+    "TLDR": "PINN에서 연립 편미분방정식을 다루기 쉽게 하려고 보조 변수를 도입하거나 변분(에너지) 형태로 바꾸는 선택이 학습 최적화에 어떤 영향을 주는지 진단적으로 분석\n유체역학, 불균질 다공성 매질, 고체역학 문제를 대상으로 기본(primitive)·혼합(mixed)·에너지 기반 정식화를 비교\n최적화 거동이 지배방정식의 수학적 구조와 밀접하게 연결되며, 손실 가중치 조정만으로는 정식화가 가진 구조적 악조건을 해소하지 못할 수 있음을 보임",
+    "type": "Paper",
+    "language": "English"
+  },
+  {
+    "id": "archive-20",
     "slug": "lim240219sedunet",
     "title": "1조원 들인 ‘S-에듀넷’ 개통 1년...교사는 “불편”, 학생은 “안 써”",
     "date": "2024-02-19",
@@ -467,7 +563,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-18",
+    "id": "archive-21",
     "slug": "lu220628auvtracking",
     "title": "Deep Reinforcement Learning-based Trajectory Tracking Control for Underactuated Autonomous Underwater Vehicles",
     "date": "2022-06-28",
@@ -495,7 +591,7 @@
     "language": "English"
   },
   {
-    "id": "archive-19",
+    "id": "archive-22",
     "slug": "microsoft260209copilotsecurity",
     "title": "Copilot Studio agent security: Top 10 risks you can detect and prevent",
     "date": "2026-02-12",
@@ -518,7 +614,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-20",
+    "id": "archive-23",
     "slug": "miraelab250223agenticndt",
     "title": "Agentic AI 시대를 준비하는 지능형 비파괴평가 기술의 발전 방향",
     "date": "2025-02-23",
@@ -540,7 +636,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-21",
+    "id": "archive-24",
     "slug": "nature250212simndt",
     "title": "A novel text-based simulation control architecture leveraging large language models and ground AI",
     "date": "2025-02-12",
@@ -564,7 +660,7 @@
     "language": "English"
   },
   {
-    "id": "archive-22",
+    "id": "archive-25",
     "slug": "nature250213sensorrecovery",
     "title": "Recursive autoencoder-based data recovery for multivariate sensor networks",
     "date": "2025-02-13",
@@ -588,7 +684,7 @@
     "language": "English"
   },
   {
-    "id": "archive-23",
+    "id": "archive-26",
     "slug": "nature250217autoencoder",
     "title": "Recursive autoencoder-based multivariate sensor data restoration with dynamic stopping",
     "date": "2025-02-17",
@@ -612,7 +708,7 @@
     "language": "English"
   },
   {
-    "id": "archive-24",
+    "id": "archive-27",
     "slug": "neo260130macstudio",
     "title": "Mac Studio를 Ollama 호스트로 쓰는 것이 과연 합리적인 선택일까?",
     "date": "2026-01-30",
@@ -639,7 +735,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-25",
+    "id": "archive-28",
     "slug": "palantir260220aiparchitecture",
     "title": "AIP architecture overview",
     "date": "2026-02-20",
@@ -664,7 +760,7 @@
     "language": "English"
   },
   {
-    "id": "archive-26",
+    "id": "archive-29",
     "slug": "revfactory240523aioi",
     "title": "AI Open Source Impact (AIOI): AI-Native 오픈소스 기여를 위한 6주 커리큘럼",
     "date": "2024-05-23",
@@ -689,7 +785,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-27",
+    "id": "archive-30",
     "slug": "ryu230201development",
     "title": "Development of deep autoencoder-based anomaly detection system for HANARO",
     "date": "2023-02-01",
@@ -724,7 +820,7 @@
     "language": "English"
   },
   {
-    "id": "archive-28",
+    "id": "archive-31",
     "slug": "ryu240401can",
     "title": "Can Untrained Neural Networks Detect Anomalies?",
     "date": "2024-04-01",
@@ -753,7 +849,7 @@
     "language": "English"
   },
   {
-    "id": "archive-29",
+    "id": "archive-32",
     "slug": "seo141128crack",
     "title": "Improvement of crack sizing performance by using nonlinear ultrasonic technique",
     "date": "2014-11-28",
@@ -783,7 +879,7 @@
     "language": "English"
   },
   {
-    "id": "archive-30",
+    "id": "archive-33",
     "slug": "seo200801intra",
     "title": "Intra- And Inter-Epoch Temporal Context Network (IITNet) Using Sub-Epoch Features for Automatic Sleep Scoring on Raw Single-Channel EEG",
     "date": "2020-08-01",
@@ -825,7 +921,7 @@
     "language": "English"
   },
   {
-    "id": "archive-31",
+    "id": "archive-34",
     "slug": "seo2020intra",
     "title": "Intra- And Inter-Epoch Temporal Context Network (IITNet) Using Sub-Epoch Features for Automatic Sleep Scoring on Raw Single-Channel EEG",
     "date": "2020-08-01",
@@ -867,7 +963,7 @@
     "language": "English"
   },
   {
-    "id": "archive-32",
+    "id": "archive-35",
     "slug": "seo230601probability",
     "title": "Probability propagation for faster and efficient point cloud segmentation using a neural network",
     "date": "2023-06-01",
@@ -900,7 +996,7 @@
     "language": "English"
   },
   {
-    "id": "archive-33",
+    "id": "archive-36",
     "slug": "seo250901defect",
     "title": "Defect estimation using surrogate-based Monte Carlo Bayesian optimization",
     "date": "2025-09-01",
@@ -932,7 +1028,7 @@
     "language": "English"
   },
   {
-    "id": "archive-34",
+    "id": "archive-37",
     "slug": "suk241119calm",
     "title": "LLM의 시대가 가고 CALM의 시대가 온다",
     "date": "2024-11-19",
@@ -959,7 +1055,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-35",
+    "id": "archive-38",
     "slug": "yna260217unitree",
     "title": "유니트리, 지난해 군무 이어 무술학교 어린이들과 합동공연",
     "date": "2026-02-17",
@@ -986,7 +1082,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-36",
+    "id": "archive-39",
     "slug": "yozm260219vibecoding",
     "title": "바이브 코딩(Vibe Coding)의 최근 흐름과 실무 적용 사례",
     "date": "2026-02-19",
@@ -1014,7 +1110,7 @@
     "language": "Korean"
   },
   {
-    "id": "archive-37",
+    "id": "archive-40",
     "slug": "zdnet251027worldmodel",
     "title": "얀 르쿤 \"5년 내 LLM 한계…AI의 다음 혁명은 월드 모델\"",
     "date": "2025-10-27",

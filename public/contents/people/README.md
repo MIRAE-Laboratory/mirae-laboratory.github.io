@@ -25,5 +25,8 @@ avatar: Inhye_Park.png
 | link | | 개인/연구실 링크 |
 | researchAreas | | 연구 분야 (리스트 또는 "A, B" 문자열) |
 | order | | 정렬 순서 (숫자, 작을수록 먼저) |
+| status | | `alumni` 로 적으면 People 페이지 아래쪽 Alumni 구역에 표시됩니다. 생략하면 Present |
+| affiliation | | 졸업 후 소속 (예: `EnableFusion`). 카드에 "Now at …" 으로 표시됩니다 |
+| affiliationUrl | | 소속 이름에 걸 링크 (선택) |
 
 빌드 시 `public/data/members.json`이 생성됩니다.

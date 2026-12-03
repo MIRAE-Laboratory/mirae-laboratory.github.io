@@ -8,6 +8,7 @@ title1: 한국원자력연구원 · 인공지능응용연구실 · 실장
 title2: 과학기술연합대학원대학교 · 인공지능 전공 · 부교수 (전공책임)
 title3: 국가과학기술인력개발원 · 도메인 특화 인공지능 응용 · 객원교수
 title4: 한국비파괴검사학회 · 국제협력이사, 원자력분과위원, 레이저초음파분과위원, 편집위원
+title5: 에이아이프렌즈학회 · AI업무혁신연구회 · 부위원장
 
 contactTel: "042-866-6520"
 contactEmail: hogeony@hogeony.com
@@ -15,42 +16,45 @@ fullProfileUrl: https://miraelab.ai/professor
 
 researchAreas:
   -
-    title: 자율 비파괴검사 에이전트
-    items:
-      - Agentic AI for Nondestructive Testing & Evaluation
-      - Prognostics & Health Management
-      - Multi-channel Time-series Data Deep Learning for Anomaly Detection
-  -
-    title: 자율 시뮬레이션 에이전트
-    items:
-      - Agentic AI for Engineering Simulation
-      - Meta-Learning for Physics-informed Machine Learning
-      - Inverse Problem based on Sim-to-Real Optimization
-  -
-    title: 다중 모달 데이터 융합 AI
+    title: Physical AI
     items:
       - Multimodal Sensor Fusion (RGBD / 360-degree Camera, Ultrasound, UWB, LiDAR)
       - Simulation-to-Real Transfer Learning
       - Data Augmentation for Sensor Fusion AI
       - 3D Point Cloud Classification & Segmentation & Pose Estimation
   -
-    title: 초음파 영상화
+    title: Agentic AI
     items:
-      - Synthetic Aperture Imaging of Acoustic Nonlinearity (SAIAN)
-      - Total Focusing Method (TFM)
-      - Synthetic Aperture Focusing Technique (SAFT)
+      - Multi-agent AI System for Engineering Problem Solving (Design, Simulation, Optimization)
+      - Agentic AI for Engineering Simulation
   -
-    title: 레이저 초음파 / 비선형 초음파
+    title: SciML
     items:
-      - Laser-generated Surface Acoustic Waves (LSAW)
-      - Ultrasonic Propagation Imaging (UPI)
-      - Acoustic Nonlinearity, Contact Acoustic Nonlinearity (CAN)
+      - Meta-Learning for Physics-informed Machine Learning
+      - Inverse Problem based on Sim-to-Real Optimization
+  -
+    title: Trustworthy AI
+    items:
+      - Model Uncertainty Quantification
+      - Self-review & Multi-agent Validation of LLM Agents
+  -
+    title: Autonomous NDT&E
+    items:
+      - Agentic AI for Nondestructive Testing & Evaluation
+      - Prognostics & Health Management
+      - Multi-channel Time-series Data Deep Learning for Anomaly Detection
+      - "Ultrasonic Imaging: Synthetic Aperture Imaging of Acoustic Nonlinearity (SAIAN), Total Focusing Method (TFM), Synthetic Aperture Focusing Technique (SAFT)"
+      - "Laser & Nonlinear Ultrasonics: Laser-generated Surface Acoustic Waves (LSAW), Ultrasonic Propagation Imaging (UPI), Contact Acoustic Nonlinearity (CAN)"
 
 education:
   -
     period: "2026.05 - 현재"
     role: 객원교수 · 도메인 특화 인공지능 응용
     org: 국가과학기술인력개발원
+  -
+    period: "2025.09 - 현재"
+    role: 부위원장 · AI업무혁신연구회
+    org: 에이아이프렌즈학회
   -
     period: "2023.03 - 현재"
     role: 부교수 · 인공지능 전공
@@ -77,6 +81,8 @@ education:
     org: 한양대학교
 
 awards:
+  - "2026.11 표창장 - 과학기술인의 인공지능 활용 역량 강화 기여 (국가과학기술인력개발원장)"
+  - "2026.09 장려상 - 과학기술정보통신부 AI 데이터 우수활용사례 공모전 (부총리 겸 과학기술정보통신부장관)"
   - "2024.12 표창장 - 2024년 UST 우수강의상 (과학기술연합대학원대학교)"
   - "2024.10 우수논문상 - 2023년도 비파괴검사학회지 (한국비파괴검사학회)"
   - "2024.10 우수심사위원상 - 2023년도 비파괴검사학회지 (한국비파괴검사학회)"
@@ -86,7 +92,7 @@ awards:
   - "2023.05 우수논문상 - 2022년도 비파괴검사학회지 (한국비파괴검사학회)"
   - "2023.04 2023년도 KIRD 우수교수상 (국가과학기술인력개발원)"
   - "2022.07 우수논문상 - 2022 실용 인공지능 학술대회 (에이아이프렌즈학회)"
-  - "2022.05 2021년도 KIRD 우수교수상"
+  - "2022.05 2021년도 KIRD 우수교수상 (국가과학기술인력개발원)"
   - "2022.05 우수논문상 - 2021년도 비파괴검사학회지 (한국비파괴검사학회)"
   - "2021.07 우수논문발표상 - 2021년도 한국비파괴검사학회 춘계학술대회 (한국비파괴검사학회)"
   - "2021.06 우수신진연구자상 - 제36회 제어로봇시스템학회 학술대회 (제어로봇시스템학회)"
@@ -142,23 +148,31 @@ careerTransfer:
 
 careerRnd:
   -
-    period: "2024.07 - 현재"
-    title: SMR 노심 및 열수력 AI기반 시뮬레이션 기술 개발
+    period: "2026.07 - 현재"
+    title: 지능형 에이전트 기반 차세대 원자력 핵심기기 다중 모달 비파괴평가 시스템 개발
     org: 과학기술정보통신부
   -
-    period: "2024.01 - 현재"
+    period: "2026.01 - 현재"
+    title: 에이전틱 AI 기반 SMR 운영 지원 시스템 개발
+    org: 과학기술정보통신부
+  -
+    period: "2024.07 - 현재"
+    title: AI 기반 시뮬레이션 가속화기술 개발
+    org: 과학기술정보통신부
+  -
+    period: "2024.01 - 2025.12"
     title: 원자력 인공지능 적용성 향상을 위한 기반 기술 연구
     org: 한국원자력연구원
   -
-    period: "2023.07 - 현재"
+    period: "2023.07 - 2025.12"
     title: 데이터기반 핵주기시설 핵심설비 예측진단 및 설비관리 기술개발
     org: 한국원자력연구원
   -
-    period: "2023.06 - 현재"
+    period: "2023.06 - 2026.02"
     title: 파동 전파 대리모델 기반 메타러닝을 활용한 결함 탐상 초음파 비파괴검사평가 기술 개발
-    org: 한국연구재단
+    org: 과학기술정보통신부
   -
-    period: "2023.01 - 현재"
+    period: "2023.01 - 2025.12"
     title: 하나로 2차계통 냉각펌프 예측진단 및 설비관리 기술개발
     org: 한국원자력연구원
   -
@@ -231,7 +245,7 @@ careerRnd:
     org: 동운아나텍
   -
     period: "2019.03 - 2019.11"
-    title: AR 글래스 기반 도슬트 운용을 위한 지능형 UI/UX 기술 개발
+    title: AR 글래스 기반 도슨트 운용을 위한 지능형 UI/UX 기술 개발
     org: 문화체육관광부
   -
     period: "2019.01 - 2019.02"
@@ -267,6 +281,8 @@ careerRnd:
     org: 한국에너지기술평가원
 
 publicationsInternational:
+  - "Optimization behavior in Physics-Informed Neural Networks: Diagnostic analysis of PDE formulations, Computer Methods in Applied Mechanics and Engineering (2026), IF: 7.3 (Q1) https://www.sciencedirect.com/science/article/pii/S0045782526003439"
+  - "A GRU-Based Learning Module for Localization in LiDAR-Degraded Environments, ICCAS 2025 (2025)"
   - "Restoration of Multi-Channel Signal Loss Using Autoencoder with Recursive Input Strategy, Scientific Reports (2025), IF: 3.8 (Q1) https://www.nature.com/articles/s41598-025-98374-5"
   - "Artificial Intelligence Orchestration for Text-based Ultrasonic Simulation via Self-review by Multi-Large Language Model Agents, Scientific Reports (2025), IF: 3.8 (Q1) https://www.nature.com/articles/s41598-025-97498-y"
   - "Defect Estimation using Surrogate-based Monte Carlo Bayesian Optimization, Measurement (2025), IF: 5.2 (Q1) https://doi.org/10.1016/j.measurement.2025.117449"
@@ -290,6 +306,9 @@ publicationsInternational:
   - "In-line Ultrasonic Monitoring for Sediments stuck on Inner Wall of a Polyvinyl Chloride Pipe, The Scientific World Journal (2014) https://dx.doi.org/10.1155/2014/731621"
 
 publicationsDomestic:
+  - "Multi-Agent Debate System based on Large Language Model: Comparative Analysis of Interaction Architectures, Smart Media Journal 14.10 (2025) https://dx.doi.org/10.30693/SMJ.2025.14.10.140"
+  - "Natural Language-Driven Ultrasonic Simulation with Multi-Agent Validation via Small Language Models, Journal of the Korean Society for Nondestructive Testing 45.3 (2025) http://dx.doi.org/10.7779/JKSNT.2025.45.3.215"
+  - "Uncertainty Analysis of Multi-Channel Signal Restoration Using Autoencoders through Multi-Model Evaluation, JKSNT 45.3 (2025) http://dx.doi.org/10.7779/JKSNT.2025.45.3.222"
   - "Application based on Generative AI and Prompt Engineering to Improve Children's Literacy, Smart Media Journal 13.8 (2024) https://dx.doi.org/10.30693/SMJ.2024.13.8.26"
   - "Autoencoder-Based Restoration of Multi-Channel Sensor Signal Loss, Journal of the Korean Society for Nondestructive Testing 44.3 (2024) http://dx.doi.org/10.7779/JKSNT.2024.44.3.213"
   - "Pump State Classification using Automated Machine Learning based on Feature Extraction, JKSNT 44.2 (2024) http://dx.doi.org/10.7779/JKSNT.2024.44.2.81"
@@ -297,6 +316,7 @@ publicationsDomestic:
   - "Unsupervised Domain Adaptation for Classification of Imbalanced Time Series Data, JKSNT 43.6 (2023) http://dx.doi.org/10.7779/JKSNT.2023.43.6.458"
   - "Performance Comparison of a Surrogate Model of Acoustic Wave Propagation According to Sampling Methods, JKSNT 43.1 (2023) http://dx.doi.org/10.7779/JKSNT.2023.43.1.60"
   - "Bayesian Optimization for 3D Source Localization from Multi-channel Time-series Signals, JKSNT 43.1 (2023) http://dx.doi.org/10.7779/JKSNT.2023.43.1.44"
+  - "Multi-modal Shape Classification using Point Cloud and Projection Images, JKSNT 42.1 (2022) http://dx.doi.org/10.7779/JKSNT.2022.42.1.18"
   - "Deep Learning for 3D Source Localization from Acoustic Emission Signals, JKSNT 42.1 (2022) https://dx.doi.org/10.7779/JKSNT.2022.42.1.34"
   - "Video-based Deep Learning for Pipe Vibration Frequency Visualization, Transactions of the Korean Society for Noise and Vibration Engineering 32.1 (2022) https://doi.org/10.5050/KSNVE.2022.32.1.089"
   - "Video-based Deep Learning for Pipe Leakage Visualization, KSNVE 31.5 (2021) https://dx.doi.org/10.5050/KSNVE.2021.31.5.521"
@@ -310,6 +330,10 @@ publicationsDomestic:
   - "Frequency Characteristics of Surface Wave Generated by Single-line Pulsed Laser Beam, JKSNT 32.4 (2012) https://dx.doi.org/10.7779/JKSNT.2012.32.4.347"
 
 patents:
+  - "등록결정 (2026) 동적 잔여 목표 기반 지오메트리를 생성하는 전자장치 및 방법"
+  - "등록결정 (2026) 가상공간에 대하여 분할된 영역에 배치된 복수의 에이전트들의 상호작용 시스템 및 방법"
+  - "10-3043158 (2026) 인공지능 기반 협업 시스템 및 방법"
+  - "10-2904408 (2025) 물리정보 기반 인공신경망의 샘플링을 제어하는 전자장치 및 방법"
   - "10-2832255 (2025) 포인트 클라우드 데이터 처리 방법 및 장치"
   - "10-2791079 (2025) 형상 분류를 위한 적응적 데이터 증강 학습 방법 및 시스템"
   - "10-2773449 (2025) 피드백 데이터 기반 자가 학습 장치 및 방법"

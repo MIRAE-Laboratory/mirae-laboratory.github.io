@@ -133,6 +133,9 @@ const Professor = () => {
                 {profile.title4 && (
                   <Card.Subtitle className="text-muted mb-3">{profile.title4}</Card.Subtitle>
                 )}
+                {profile.title5 && (
+                  <Card.Subtitle className="text-muted mb-3">{profile.title5}</Card.Subtitle>
+                )}
                 {profile.contactTel && (
                   <p className="mb-1">
                     <strong>Tel:</strong> {profile.contactTel}

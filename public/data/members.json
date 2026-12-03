@@ -13,7 +13,24 @@
       "Automated Machine Learning",
       "Multi-channel Signal Reconstruction"
     ],
-    "order": 1
+    "order": 1,
+    "status": "present",
+    "affiliation": null,
+    "affiliationUrl": null
+  },
+  {
+    "id": "Byeongha_Jo",
+    "name": "Byeongha Jo",
+    "role": "Unified Master and Ph.D. Student",
+    "avatar": "/contents/people/Byeongha_Jo.jpg",
+    "bio": "2025.09. - Present",
+    "email": null,
+    "link": null,
+    "researchAreas": [],
+    "order": 2,
+    "status": "present",
+    "affiliation": null,
+    "affiliationUrl": null
   },
   {
     "id": "Yeonga_Jang",
@@ -26,7 +43,10 @@
     "researchAreas": [
       "Self-evolving Agentic AI System based on Reflection and Competition"
     ],
-    "order": 2
+    "order": 3,
+    "status": "present",
+    "affiliation": null,
+    "affiliationUrl": null
   },
   {
     "id": "Inhye_Park",
@@ -40,7 +60,10 @@
       "Agentic AI System",
       "Real-time Human-AI Agent Interaction"
     ],
-    "order": 3
+    "order": 4,
+    "status": "present",
+    "affiliation": null,
+    "affiliationUrl": null
   },
   {
     "id": "Soyeon_Kim",
@@ -55,7 +78,10 @@
       "AI Orchestration",
       "Human AI Interaction"
     ],
-    "order": 100
+    "order": 100,
+    "status": "alumni",
+    "affiliation": "EnableFusion",
+    "affiliationUrl": "https://www.hellodd.com/news/articleView.html?idxno=113270"
   },
   {
     "id": "Sugon_Shim",
@@ -68,6 +94,9 @@
     "researchAreas": [
       "Simultaneous Localization and Mapping (SLAM) based on Deep Learning"
     ],
-    "order": 101
+    "order": 101,
+    "status": "alumni",
+    "affiliation": null,
+    "affiliationUrl": null
   }
 ]

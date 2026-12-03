@@ -5,6 +5,8 @@ import styled, { keyframes } from "styled-components";
 import { Container } from "react-bootstrap";
 // Images
 import Logo from "../images/logo.svg";
+// State
+import { useGetRepositoriesQuery } from "../app/apiSlice";
 // Config
 import { siteName } from "../config";
 // Utils
@@ -49,9 +51,21 @@ const StyledNotFound = styled.main`
 
 // #region component
 const NotFound = () => {
+  const { data: repositories } = useGetRepositoriesQuery();
+
   React.useEffect(() => {
     updateTitle(`Page not found | ${siteName}`);
   }, []);
+
+  // 주소의 대소문자만 다른 프로젝트 페이지(예: /ust_lecture_agenticai)는 올바른 주소로 보낸다.
+  // 보정 함수는 public/index.html 의 인라인 스크립트에 있고, 거기 목록에 없는 저장소를
+  // 여기서 GitHub API 결과(Pages 가 켜진 저장소)로 한 번 더 확인한다.
+  React.useEffect(() => {
+    if (!Array.isArray(repositories)) return;
+    if (typeof window.__fixProjectPathCase !== "function") return;
+    const names = repositories.filter((r) => r.has_pages).map((r) => r.name);
+    window.__fixProjectPathCase(names);
+  }, [repositories]);
 
   return (
     <>

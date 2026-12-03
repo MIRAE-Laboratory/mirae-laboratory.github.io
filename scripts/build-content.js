@@ -93,6 +93,8 @@ function buildProfessor() {
     title1: frontmatter.title1 || "",
     title2: frontmatter.title2 || "",
     title3: frontmatter.title3 || "",
+    title4: frontmatter.title4 || "",
+    title5: frontmatter.title5 || "",
     contactTel: frontmatter.contactTel || "",
     contactEmail: frontmatter.contactEmail || "",
     fullProfileUrl: frontmatter.fullProfileUrl || "",
@@ -158,6 +160,9 @@ function buildMembers() {
       link: frontmatter.link || null,
       researchAreas,
       order: frontmatter.order != null ? Number(frontmatter.order) : 999,
+      status: String(frontmatter.status || "").toLowerCase() === "alumni" ? "alumni" : "present",
+      affiliation: frontmatter.affiliation || null,
+      affiliationUrl: frontmatter.affiliationUrl || null,
     });
   }
   members.sort((a, b) => a.order - b.order);

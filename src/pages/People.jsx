@@ -43,14 +43,14 @@ const People = () => {
     );
   }
 
-  return (
-    <main className="section py-5">
-      <Container>
-        <div className="d-flex justify-content-center mb-5">
-          <Title size="h1" text="People" />
-        </div>
-        <Row xs={1} md={2} lg={3} className="g-4 justify-content-center align-items-start">
-          {members.map((m) => (
+  // 재학·재직 중인 구성원(Present)과 졸업생(Alumni)을 나눠서 보여준다.
+  // 구분은 각 멤버 .md 의 status 값(alumni)으로 한다.
+  const groups = [
+    { key: "present", label: "Present", list: members.filter((m) => m.status !== "alumni") },
+    { key: "alumni", label: "Alumni", list: members.filter((m) => m.status === "alumni") },
+  ].filter((g) => g.list.length > 0);
+
+  const renderMember = (m) => (
             <Col key={m.id}>
               <Card className="h-100 shadow-sm" style={{ backgroundColor: "#ffffff", color: "#212529" }}>
                 <Card.Body className="text-center">
@@ -77,6 +77,18 @@ const People = () => {
                     {m.role || "—"}
                   </Card.Subtitle>
                   {m.bio && <Card.Text className="small" style={{ color: "#212529" }}>{m.bio}</Card.Text>}
+                  {m.affiliation && (
+                    <Card.Text className="small" style={{ color: "#212529" }}>
+                      Now at{" "}
+                      {m.affiliationUrl ? (
+                        <a href={m.affiliationUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#007bff" }}>
+                          {m.affiliation}
+                        </a>
+                      ) : (
+                        m.affiliation
+                      )}
+                    </Card.Text>
+                  )}
                   {m.researchAreas?.length > 0 && (
                     <Card.Text className="small" style={{ color: "#495057" }}>
                       {m.researchAreas.join(", ")}
@@ -99,8 +111,24 @@ const People = () => {
                 </Card.Body>
               </Card>
             </Col>
-          ))}
-        </Row>
+  );
+
+  return (
+    <main className="section py-5">
+      <Container>
+        <div className="d-flex justify-content-center mb-5">
+          <Title size="h1" text="People" />
+        </div>
+        {groups.map((g) => (
+          <section key={g.key} className="mb-5">
+            <div className="d-flex justify-content-center mb-4">
+              <Title size="h2" text={g.label} />
+            </div>
+            <Row xs={1} md={2} lg={3} className="g-4 justify-content-center align-items-start">
+              {g.list.map(renderMember)}
+            </Row>
+          </section>
+        ))}
         {members.length === 0 && (
           <p className="text-center" style={{ color: "#495057" }}>No members listed yet.</p>
         )}

@@ -16,7 +16,8 @@ root.render(
   </Provider>
 );
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://cra.link/PWA
-serviceWorkerRegistration.register();
+// 서비스 워커는 쓰지 않는다. 켜면(register) 도메인 전체의 페이지 이동을 가로채서
+// miraelab.ai/UST_Lecture_AgenticAI 같은 프로젝트 페이지가 404 로 보이고,
+// 사이트를 업데이트해도 방문자에게 옛 버전이 남는다.
+// 이미 설치된 워커는 public/service-worker.js 가 스스로 해제한다.
+serviceWorkerRegistration.unregister();

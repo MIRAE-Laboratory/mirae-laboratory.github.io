@@ -2,6 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // 프로젝트 페이지 주소의 대소문자 보정.
+      // GitHub Pages 는 경로의 대소문자를 구분하므로 /ust_lecture_agenticai 같은 주소는
+      // 이 파일(빌드할 때 404.html 로도 복사된다)로 떨어진다. 첫 경로 조각이 아래 목록과
+      // 대소문자만 다르면 올바른 주소로 바로 보낸다. 뒤따르는 경로, ?쿼리, #해시는 유지한다.
+      // 새 프로젝트 페이지 저장소가 생기면 이름을 목록에 추가한다.
+      // (목록에 없어도 Pages 가 켜진 저장소는 NotFound 페이지가 GitHub API 로 찾아 보정한다.)
+      (function () {
+        var PROJECT_PAGES = ["KRISS_AI_Study", "UST_Lecture_AgenticAI"];
+
+        function fixProjectPathCase(names) {
+          var loc = window.location;
+          var parts = loc.pathname.split("/");
+          var first = parts[1] || "";
+          if (!first) return false;
+          for (var i = 0; i < names.length; i++) {
+            var name = names[i];
+            if (name !== first && name.toLowerCase() === first.toLowerCase()) {
+              parts[1] = name;
+              var path = parts.join("/");
+              if (parts.length === 2) path += "/";
+              loc.replace(path + loc.search + loc.hash);
+              return true;
+            }
+          }
+          return false;
+        }
+
+        window.__fixProjectPathCase = fixProjectPathCase;
+        fixProjectPathCase(PROJECT_PAGES);
+      })();
+    </script>
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />

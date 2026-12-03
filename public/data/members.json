@@ -24,9 +24,11 @@
     "role": "Unified Master and Ph.D. Student",
     "avatar": "/contents/people/Byeongha_Jo.jpg",
     "bio": "2025.09. - Present",
-    "email": null,
+    "email": "jobha@kaeri.re.kr",
     "link": null,
-    "researchAreas": [],
+    "researchAreas": [
+      "AI for Science and Scientist"
+    ],
     "order": 2,
     "status": "present",
     "affiliation": null,

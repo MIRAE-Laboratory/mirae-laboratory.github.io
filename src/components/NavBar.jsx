@@ -8,10 +8,12 @@ import defaultLogo from "../images/defaultNavLogo.svg";
 // Components
 import { Container, Nav, Navbar } from "react-bootstrap";
 import ThemeToggle from "./ThemeToggle";
+import LanguageToggle from "./LanguageToggle";
 
 // #region constants
 const navLinks = {
   routes: [
+    { id: "0R", name: "Research", route: "/Research" },
     { id: "1R", name: "Professor", route: "/Professor" },
     { id: "2R", name: "People", route: "/People" },
     { id: "3R", name: "Achievements", route: "/Achievements" },
@@ -138,6 +140,7 @@ const NavBar = ({ Logo, callBack, closeDelay }) => {
               ))}
             </Nav>
             <Nav>
+              <LanguageToggle closeDelay={closeDelay} setExpanded={setisExpanded} />
               <ThemeToggle
                 closeDelay={closeDelay}
                 setExpanded={setisExpanded}

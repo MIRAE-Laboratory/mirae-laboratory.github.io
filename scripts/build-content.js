@@ -1,6 +1,7 @@
 /**
  * public/contents/professor.md → public/data/professor.json
  * public/contents/people/*.md → public/data/members.json
+ * public/contents/research.md → public/data/research.json
  * (contents 전체가 public/contents 아래에 있음 → 옵시디언에서 md·이미지 경로 공통)
  */
 
@@ -172,5 +173,45 @@ function buildMembers() {
   console.log(`Built members.json: ${members.length} items from contents/people/*.md`);
 }
 
+function buildResearch() {
+  const mdPath = path.join(CONTENTS_DIR, "research.md");
+  const outPath = path.join(OUT_DIR, "research.json");
+
+  if (!fs.existsSync(mdPath)) {
+    console.log("contents/research.md not found, skipping research.json");
+    return;
+  }
+
+  const match = fs.readFileSync(mdPath, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+  if (!match) {
+    console.warn("research.md has no frontmatter");
+    return;
+  }
+
+  let frontmatter;
+  try {
+    frontmatter = yaml.parse(match[1]);
+  } catch (e) {
+    // 형식 오류가 있으면 기존 research.json 을 그대로 둔다.
+    console.warn("research.md YAML parse error:", e.message);
+    return;
+  }
+  if (!frontmatter || typeof frontmatter !== "object") {
+    frontmatter = {};
+  }
+
+  const arr = (v) => (Array.isArray(v) ? v : []);
+  const out = {
+    intro: frontmatter.intro || null,
+    highlights: arr(frontmatter.highlights),
+    figures: arr(frontmatter.figures),
+  };
+
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(out, null, 2), "utf8");
+  console.log("Built research.json from contents/research.md");
+}
+
 buildProfessor();
 buildMembers();
+buildResearch();

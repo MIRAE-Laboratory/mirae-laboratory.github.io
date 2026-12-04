@@ -16,6 +16,12 @@ fullProfileUrl: https://miraelab.ai/professor
 
 researchAreas:
   -
+    title: AI for Science & Scientist
+    items:
+      - Nuclear-specialized Large Language Model (AtomicGPT)
+      - On-premises AI Agents for Researchers (Padongyi)
+      - "Autonomous Research Workflows: Information Gathering, Simulation, Model Training, Reporting"
+  -
     title: Physical AI
     items:
       - Multimodal Sensor Fusion (RGBD / 360-degree Camera, Ultrasound, UWB, LiDAR)
@@ -41,10 +47,8 @@ researchAreas:
     title: Autonomous NDT&E
     items:
       - Agentic AI for Nondestructive Testing & Evaluation
-      - Prognostics & Health Management
-      - Multi-channel Time-series Data Deep Learning for Anomaly Detection
-      - "Ultrasonic Imaging: Synthetic Aperture Imaging of Acoustic Nonlinearity (SAIAN), Total Focusing Method (TFM), Synthetic Aperture Focusing Technique (SAFT)"
-      - "Laser & Nonlinear Ultrasonics: Laser-generated Surface Acoustic Waves (LSAW), Ultrasonic Propagation Imaging (UPI), Contact Acoustic Nonlinearity (CAN)"
+      - Prognostics & Health Management, Anomaly Detection
+      - Ultrasonic Imaging, Laser & Nonlinear Ultrasonics
 
 education:
   -

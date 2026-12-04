@@ -12,11 +12,36 @@
 | ---------------------- | ---------------------------------- | ----------- |
 | **professor.md** | `public/data/professor.json`     | Professor   |
 | **people/*.md**  | `public/data/members.json`       | People      |
+| **research.md**  | `public/data/research.json`      | 첫 페이지, Research |
 | **archive/*.md** | `public/data/archive-index.json` | Archive     |
 
 - **이미지·PDF**: `contents/files/` 에 두고, md에서는 `../files/이미지.png` 또는 사이트 기준 `/contents/files/이미지.png` 로 참조.
 - **빌드**: `npm run build` 시 `build:archive` → `build:contents` → React 빌드 순으로 실행됩니다.
 - 각 하위 폴더의 README에 frontmatter 형식이 정리되어 있습니다.
+
+---
+
+## 첫 페이지 · Research (research.md)
+
+`public/contents/research.md` 한 파일에 첫 페이지 소개 문구, 주요 성과, 보유 기술·로드맵 그림 설명이 들어 있습니다.
+
+- **intro**: 첫 페이지와 Research 페이지 위쪽에 나오는 소개 문구
+- **highlights**: 주요 성과 카드. `summary` 는 첫 페이지, `body` 는 Research 페이지에 나옵니다. `status` 는 진행 중인 항목에만 적습니다.
+- **figures**: 보유 기술·로드맵 그림. `home: true` 인 그림 하나가 첫 페이지에도 나옵니다.
+- 연구분야 목록은 `professor.md` 의 `researchAreas` 를 그대로 씁니다.
+
+### 한국어 / 영어
+
+- 문구마다 `ko:` 와 `en:` 을 함께 적습니다. 한쪽만 적으면 두 화면에 같은 문구가 나옵니다.
+- 화면 언어는 방문자 기기의 시간대로 정합니다. 한국(Asia/Seoul)이면 한국어, 그 밖이면 영어입니다.
+- 방문자가 메뉴의 언어 버튼을 누르면 그 선택이 우선하고 다음 방문에도 유지됩니다.
+- 주소 끝에 `?lang=en` 또는 `?lang=ko` 를 붙이면 그 언어로 열립니다. (예: `https://miraelab.ai/Research?lang=en`)
+- 메뉴·제목 같은 고정 문구는 `src/i18n.js` 에 있습니다.
+
+### 그림 넣는 법
+
+- 그림은 `public/contents/files/` 에 두고 `figures` 의 `file` 에 경로를 적습니다.
+- 배경이 투명한 PNG 는 어두운 바탕에서 검은 글씨가 보이지 않으므로, 흰 배경으로 합친 뒤 가로 2000px 정도로 줄여서 올립니다.
 
 ---
 

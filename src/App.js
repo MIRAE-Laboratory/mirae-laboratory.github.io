@@ -3,7 +3,7 @@ import React from "react";
 import { ThemeProvider } from "styled-components";
 // State
 import { useDispatch, useSelector } from "react-redux";
-import { selectMode, setMode } from "./app/appSlice";
+import { selectMode, setMode, selectLang } from "./app/appSlice";
 import {
   setRepositories,
   setMainRepositories,
@@ -15,6 +15,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 // Pages
 import Home from "./pages/Home";
 import Repositories from "./pages/Repositories";
+import Research from "./pages/Research";
 import Professor from "./pages/Professor";
 import People from "./pages/People";
 import Achievements from "./pages/Achievements";
@@ -59,6 +60,7 @@ const AppLayout = ({ setThemes }) => {
       )}
       <Routes>
         <Route exact path="/" element={<Home />} />
+        <Route path="/Research" element={<Research />} />
         <Route path="/Professor" element={<Professor />} />
         <Route path="/People" element={<People />} />
         <Route path="/Achievements" element={<Achievements />} />
@@ -84,11 +86,17 @@ const AppLayout = ({ setThemes }) => {
 // #region component
 const App = () => {
   const theme = useSelector(selectMode);
+  const lang = useSelector(selectLang);
   const repositories = useSelector(selectRepositories);
   const dispatch = useDispatch();
   const { isLoading, isSuccess, isError, error } = useGetUsersQuery();
   const { data: repositoriesData } = useGetRepositoriesQuery();
   let content;
+
+  // 화면 언어를 <html lang> 에도 반영한다 (브라우저 번역기·화면 낭독기가 참고한다)
+  React.useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   // Set all repositories state
   React.useEffect(() => {

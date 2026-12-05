@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Container, Row, Col, Card, Spinner, Accordion } from "react-bootstrap";
+import { useSelector } from "react-redux";
+import { selectLang } from "../app/appSlice";
+import { messages, pick } from "../i18n";
 import Title from "../components/Title";
 import ScrollToTopButton from "../components/ScrollToTopButton";
 import { updateTitle } from "../utils";
@@ -7,10 +10,26 @@ import { siteName } from "../config";
 
 const baseUrl = process.env.PUBLIC_URL || "";
 
+// 아래쪽 펼치기 구역. 여기 적힌 구역은 처음부터 펼쳐진 상태로 보인다.
+// (처음에 접어 두려면 해당 이름을 빼거나, 전부 접으려면 [] 로 바꾼다)
+const OPEN_SECTIONS = [
+  "careerTeaching",
+  "careerTransfer",
+  "careerRnd",
+  "pubInt",
+  "pubDom",
+  "patents",
+  "software",
+  "books",
+  "contributions",
+  "media",
+];
+
 const Professor = () => {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const lang = useSelector(selectLang);
 
   useEffect(() => {
     updateTitle(`Professor | ${siteName}`);
@@ -43,24 +62,34 @@ const Professor = () => {
     );
   }
 
-  const researchAreas = profile.researchAreas || [];
-  const education = profile.education || [];
-  const awards = profile.awards || [];
+  // 영어 화면에서는 professor.md 의 en 아래에 적힌 항목을 쓰고, 없는 항목은 한국어 내용을 그대로 쓴다.
+  const en = lang === "en" && profile.en ? profile.en : null;
+  const field = (key) =>
+    en && en[key] !== undefined && en[key] !== null ? en[key] : profile[key];
+  const t = (value) => pick(value, lang);
+
+  const displayName =
+    lang === "en"
+      ? profile.nameEn || profile.name
+      : `${profile.name}${profile.nameEn ? ` (${profile.nameEn})` : ""}`;
+  const titles = ["title1", "title2", "title3", "title4", "title5"].map(field).filter(Boolean);
+  const researchAreas = field("researchAreas") || [];
+  const education = field("education") || [];
+  const awards = field("awards") || [];
   const imageUrl = profile.imageUrl || null;
   const imageSrc = imageUrl && !imageUrl.startsWith("http") ? (baseUrl + imageUrl) : imageUrl;
-  const fullProfileUrl = profile.fullProfileUrl || "";
   const cvPdfUrl = profile.cvPdfUrl || null;
   const academicCvPdfUrl = profile.academicCvPdfUrl || null;
-  const careerTeaching = profile.careerTeaching || [];
-  const careerTransfer = profile.careerTransfer || [];
-  const careerRnd = profile.careerRnd || [];
-  const publicationsInternational = profile.publicationsInternational || [];
-  const publicationsDomestic = profile.publicationsDomestic || [];
-  const patents = profile.patents || [];
-  const software = profile.software || [];
-  const books = profile.books || [];
-  const contributions = profile.contributions || [];
-  const media = profile.media || [];
+  const careerTeaching = field("careerTeaching") || [];
+  const careerTransfer = field("careerTransfer") || [];
+  const careerRnd = field("careerRnd") || [];
+  const publicationsInternational = field("publicationsInternational") || [];
+  const publicationsDomestic = field("publicationsDomestic") || [];
+  const patents = field("patents") || [];
+  const software = field("software") || [];
+  const books = field("books") || [];
+  const contributions = field("contributions") || [];
+  const media = field("media") || [];
 
   const renderLinkableText = (text) => {
     const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -89,7 +118,7 @@ const Professor = () => {
                   <>
                     <img
                       src={imageSrc}
-                      alt={profile.name || ""}
+                      alt={displayName}
                       className="img-fluid rounded"
                       style={{ maxHeight: "280px", objectFit: "contain" }}
                       onError={(e) => {
@@ -103,7 +132,7 @@ const Professor = () => {
                       style={{ height: "200px", backgroundColor: "#007bff", color: "#ffffff" }}
                       aria-hidden
                     >
-                      <span style={{ fontSize: "4rem" }}>{(profile.name || "").charAt(0) || "?"}</span>
+                      <span style={{ fontSize: "4rem" }}>{displayName.charAt(0) || "?"}</span>
                     </div>
                   </>
                 ) : (
@@ -112,30 +141,20 @@ const Professor = () => {
                     style={{ width: "200px", height: "200px", backgroundColor: "#007bff", color: "#ffffff" }}
                     aria-hidden
                   >
-                    <span style={{ fontSize: "4rem" }}>{(profile.name || "").charAt(0) || "?"}</span>
+                    <span style={{ fontSize: "4rem" }}>{displayName.charAt(0) || "?"}</span>
                   </div>
                 )}
               </Col>
               <Col md={8}>
-                <Card.Title className="h3">
-                  {profile.name}
-                  {profile.nameEn ? ` (${profile.nameEn})` : ""}
-                </Card.Title>
-                {profile.title1 && (
-                  <Card.Subtitle className="text-muted mb-2">{profile.title1}</Card.Subtitle>
-                )}
-                {profile.title2 && (
-                  <Card.Subtitle className="text-muted mb-2">{profile.title2}</Card.Subtitle>
-                )}
-                {profile.title3 && (
-                  <Card.Subtitle className="text-muted mb-3">{profile.title3}</Card.Subtitle>
-                )}
-                {profile.title4 && (
-                  <Card.Subtitle className="text-muted mb-3">{profile.title4}</Card.Subtitle>
-                )}
-                {profile.title5 && (
-                  <Card.Subtitle className="text-muted mb-3">{profile.title5}</Card.Subtitle>
-                )}
+                <Card.Title className="h3">{displayName}</Card.Title>
+                {titles.map((title, i) => (
+                  <Card.Subtitle
+                    key={title}
+                    className={`text-muted ${i < titles.length - 1 ? "mb-2" : "mb-3"}`}
+                  >
+                    {title}
+                  </Card.Subtitle>
+                ))}
                 {profile.contactTel && (
                   <p className="mb-1">
                     <strong>Tel:</strong> {profile.contactTel}
@@ -166,20 +185,10 @@ const Professor = () => {
                         rel="noopener noreferrer"
                         className="btn btn-outline-secondary btn-sm"
                       >
-                        학술이력서 (PDF)
+                        {t(messages.profAcademicCv)}
                       </a>
                     )}
                   </div>
-                )}
-                {fullProfileUrl && (
-                  <a
-                    href={fullProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-primary btn-sm mt-3"
-                  >
-                    전체 프로필 보기 (miraelab.re.kr)
-                  </a>
                 )}
               </Col>
             </Row>
@@ -189,7 +198,7 @@ const Professor = () => {
         {researchAreas.length > 0 && (
           <Card className="shadow-sm mb-4">
             <Card.Header as="h5" className="bg-transparent border-bottom-0">
-              연구분야
+              {t(messages.researchAreas)}
             </Card.Header>
             <Card.Body>
               {researchAreas.map((area, i) => (
@@ -211,7 +220,7 @@ const Professor = () => {
             <Col lg={6}>
               <Card className="shadow-sm mb-4">
                 <Card.Header as="h5" className="bg-transparent border-bottom-0">
-                  학력 및 이력
+                  {t(messages.profEducation)}
                 </Card.Header>
                 <Card.Body>
                   <ul className="small list-unstyled mb-0">
@@ -231,7 +240,7 @@ const Professor = () => {
             <Col lg={6}>
               <Card className="shadow-sm mb-4">
                 <Card.Header as="h5" className="bg-transparent border-bottom-0">
-                  장학수혜 및 수상 (최근)
+                  {t(messages.profAwards)}
                 </Card.Header>
                 <Card.Body>
                   <ul className="small mb-0">
@@ -241,15 +250,6 @@ const Professor = () => {
                       </li>
                     ))}
                   </ul>
-                  {fullProfileUrl && (
-                    <p className="small text-muted mt-2 mb-0">
-                      전체 목록은{" "}
-                      <a href={fullProfileUrl} target="_blank" rel="noopener noreferrer">
-                        miraelab.re.kr
-                      </a>
-                      에서 확인할 수 있습니다.
-                    </p>
-                  )}
                 </Card.Body>
               </Card>
             </Col>
@@ -260,10 +260,10 @@ const Professor = () => {
           publicationsInternational.length > 0 || publicationsDomestic.length > 0 ||
           patents.length > 0 || software.length > 0 || books.length > 0 ||
           contributions.length > 0 || media.length > 0) && (
-          <Accordion defaultActiveKey="" className="mb-4" flush>
+          <Accordion alwaysOpen defaultActiveKey={OPEN_SECTIONS} className="mb-4" flush>
             {careerTeaching.length > 0 && (
               <Accordion.Item eventKey="careerTeaching">
-                <Accordion.Header>경력 · 강의 및 자문</Accordion.Header>
+                <Accordion.Header>{t(messages.profTeaching)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small list-unstyled mb-0">
                     {careerTeaching.map((e, i) => (
@@ -277,7 +277,7 @@ const Professor = () => {
             )}
             {careerTransfer.length > 0 && (
               <Accordion.Item eventKey="careerTransfer">
-                <Accordion.Header>경력 · 기술이전</Accordion.Header>
+                <Accordion.Header>{t(messages.profTransfer)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small list-unstyled mb-0">
                     {careerTransfer.map((e, i) => (
@@ -291,7 +291,7 @@ const Professor = () => {
             )}
             {careerRnd.length > 0 && (
               <Accordion.Item eventKey="careerRnd">
-                <Accordion.Header>경력 · 연구개발</Accordion.Header>
+                <Accordion.Header>{t(messages.profRnd)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small list-unstyled mb-0">
                     {careerRnd.map((e, i) => (
@@ -305,7 +305,7 @@ const Professor = () => {
             )}
             {publicationsInternational.length > 0 && (
               <Accordion.Item eventKey="pubInt">
-                <Accordion.Header>국제학술지 (SCI/SCIE 등)</Accordion.Header>
+                <Accordion.Header>{t(messages.profPubInt)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {publicationsInternational.map((p, i) => (
@@ -317,7 +317,7 @@ const Professor = () => {
             )}
             {publicationsDomestic.length > 0 && (
               <Accordion.Item eventKey="pubDom">
-                <Accordion.Header>국내학술지 (KCI 등)</Accordion.Header>
+                <Accordion.Header>{t(messages.profPubDom)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {publicationsDomestic.map((p, i) => (
@@ -329,7 +329,7 @@ const Professor = () => {
             )}
             {patents.length > 0 && (
               <Accordion.Item eventKey="patents">
-                <Accordion.Header>특허 등록</Accordion.Header>
+                <Accordion.Header>{t(messages.profPatents)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {patents.map((p, i) => (
@@ -341,7 +341,7 @@ const Professor = () => {
             )}
             {software.length > 0 && (
               <Accordion.Item eventKey="software">
-                <Accordion.Header>프로그램 등록</Accordion.Header>
+                <Accordion.Header>{t(messages.profSoftware)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {software.map((s, i) => (
@@ -353,7 +353,7 @@ const Professor = () => {
             )}
             {books.length > 0 && (
               <Accordion.Item eventKey="books">
-                <Accordion.Header>저서</Accordion.Header>
+                <Accordion.Header>{t(messages.profBooks)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {books.map((b, i) => (
@@ -365,7 +365,7 @@ const Professor = () => {
             )}
             {contributions.length > 0 && (
               <Accordion.Item eventKey="contributions">
-                <Accordion.Header>기고</Accordion.Header>
+                <Accordion.Header>{t(messages.profContributions)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {contributions.map((c, i) => (
@@ -377,7 +377,7 @@ const Professor = () => {
             )}
             {media.length > 0 && (
               <Accordion.Item eventKey="media">
-                <Accordion.Header>언론보도</Accordion.Header>
+                <Accordion.Header>{t(messages.profMedia)}</Accordion.Header>
                 <Accordion.Body>
                   <ul className="small mb-0">
                     {media.map((m, i) => (

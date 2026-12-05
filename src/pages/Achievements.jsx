@@ -1,84 +1,56 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+// State
+import { useSelector } from "react-redux";
+import { selectLang } from "../app/appSlice";
+// Components
 import { Container, Row, Col, Card, Spinner, Badge } from "react-bootstrap";
 import Title from "../components/Title";
 import ScrollToTopButton from "../components/ScrollToTopButton";
 import { Icon } from "@iconify/react";
+// Data
+import { useJson } from "../useJson";
+import { ACHIEVEMENT_TYPES, buildAchievements } from "../achievements";
+import { messages, pick } from "../i18n";
 import { updateTitle } from "../utils";
 import { siteName } from "../config";
 
-const baseUrl = process.env.PUBLIC_URL || "";
-
-// 저자명 필터링 (Hogeon Seo 또는 서호건이 포함된 항목만)
-const AUTHOR_NAMES = ["Hogeon Seo", "서호건", "Hogeon", "Seo"];
-
-const typeLabel = (type) => {
-  const map = {
-    journal: "Journal",
-    conference: "Conference",
-    patent: "Patent",
-    code: "Code",
-    poster: "Poster",
-    other: "Other",
-  };
-  return map[type] || type;
+const TYPE_LABEL = {
+  paper: messages.achPaper,
+  patent: messages.achPatent,
+  software: messages.achSoftware,
+  award: messages.achAward,
+  book: messages.achBook,
 };
 
+const TYPE_BADGE = {
+  paper: { bg: "primary" },
+  patent: { bg: "success" },
+  software: { bg: "secondary" },
+  award: { bg: "warning", text: "dark" },
+  book: { bg: "dark" },
+};
+
+// 논문·특허·프로그램·수상·저서를 최신순으로 보여준다.
+// 내용은 Professor 페이지와 같은 목록(public/contents/professor.md)에서 오고,
+// 소개 글(public/contents/archive/*.md)이 있는 논문은 요약이 함께 나온다.
 const Achievements = () => {
-  const [archive, setArchive] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const lang = useSelector(selectLang);
+  const profile = useJson("/data/professor.json");
+  const archive = useJson("/data/archive-index.json");
   const [filter, setFilter] = useState("all");
+  const t = (value) => pick(value, lang);
 
   useEffect(() => {
     updateTitle(`Achievements | ${siteName}`);
   }, []);
 
-  useEffect(() => {
-    fetch(`${baseUrl}/data/archive-index.json`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(res)))
-      .then((data) => {
-        const archiveData = Array.isArray(data) ? data : [];
-        // 저자 필터링: authors 배열에 지정된 저자명이 포함된 항목만
-        const filtered = archiveData.filter((item) => {
-          const authors = Array.isArray(item.authors) ? item.authors : [];
-          return authors.some((author) =>
-            AUTHOR_NAMES.some((name) =>
-              String(author).toLowerCase().includes(name.toLowerCase())
-            )
-          );
-        });
-        setArchive(filtered);
-        setError(null);
-      })
-      .catch(() => setError("Failed to load achievements."))
-      .finally(() => setLoading(false));
-  }, []);
+  const items = useMemo(
+    () => buildAchievements(profile.data, archive.data, lang),
+    [profile.data, archive.data, lang]
+  );
 
-  // 카테고리 동적 추출
-  const categories = React.useMemo(() => {
-    const cats = new Set();
-    archive.forEach((item) => {
-      if (item.category) {
-        cats.add(item.category);
-      }
-      if (item.type) {
-        cats.add(item.type);
-      }
-    });
-    return ["all", ...Array.from(cats).sort()];
-  }, [archive]);
-
-  const filtered =
-    filter === "all"
-      ? archive
-      : archive.filter(
-          (p) =>
-            (p.category || "").toLowerCase() === filter.toLowerCase() ||
-            (p.type || "").toLowerCase() === filter.toLowerCase()
-        );
-
-  if (loading) {
+  if (profile.loading || archive.loading) {
     return (
       <Container
         className="section py-5 d-flex justify-content-center align-items-center min-vh-50"
@@ -95,13 +67,26 @@ const Achievements = () => {
     );
   }
 
-  if (error) {
+  if (profile.error && archive.error) {
     return (
       <Container className="section py-5">
-        <p className="text-center" style={{ color: "#dc3545" }}>{error}</p>
+        <p className="text-center" style={{ color: "#dc3545" }}>
+          {t(messages.loadError)}
+        </p>
       </Container>
     );
   }
+
+  const count = (type) => items.filter((item) => item.type === type).length;
+  const categories = [
+    { key: "all", label: t(messages.achAll), total: items.length },
+    ...ACHIEVEMENT_TYPES.filter((type) => count(type) > 0).map((type) => ({
+      key: type,
+      label: t(TYPE_LABEL[type]),
+      total: count(type),
+    })),
+  ];
+  const shown = filter === "all" ? items : items.filter((item) => item.type === filter);
 
   return (
     <main className="section py-5">
@@ -114,94 +99,75 @@ const Achievements = () => {
           role="group"
           aria-label="Filter by category"
         >
-          {categories.map((cat) => (
+          {categories.map((category) => (
             <Badge
-              key={cat}
-              bg={filter === cat ? "primary" : "secondary"}
+              key={category.key}
+              bg={filter === category.key ? "primary" : "secondary"}
               className="px-3 py-2"
               role="button"
               tabIndex={0}
-              onClick={() => setFilter(cat)}
+              onClick={() => setFilter(category.key)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setFilter(cat);
+                  setFilter(category.key);
                 }
               }}
               style={{ cursor: "pointer" }}
             >
-              {cat === "all" ? "All" : typeLabel(cat) || cat}
+              {category.label} {category.total}
             </Badge>
           ))}
         </div>
-        <Row xs={1} className="g-4 align-items-start">
-          {filtered.map((item) => (
+        <Row xs={1} className="g-3 align-items-start">
+          {shown.map((item) => (
             <Col key={item.id}>
-              <Card className="h-100 shadow-sm">
-                <Card.Body>
-                  <div className="d-flex justify-content-between align-items-start flex-wrap gap-2">
-                    <Card.Title className="mb-1">
-                      <Link
-                        to={`/Archive/item/${item.slug}`}
-                        className="text-decoration-none text-reset"
-                        style={{ color: "inherit" }}
-                      >
-                        {item.title || "Untitled"}
-                      </Link>
+              <Card
+                className="h-100 shadow-sm"
+                style={{ backgroundColor: "#ffffff", color: "#212529" }}
+              >
+                <Card.Body className="py-3">
+                  <div className="d-flex justify-content-between align-items-start gap-2">
+                    <Card.Title as="h2" className="h6 mb-1" style={{ color: "#212529" }}>
+                      {item.title}
                     </Card.Title>
-                    {(item.category || item.type) && (
-                      <Badge bg="primary">
-                        {typeLabel(item.type) || item.category}
-                      </Badge>
-                    )}
+                    <Badge bg={TYPE_BADGE[item.type].bg} text={TYPE_BADGE[item.type].text}>
+                      {t(TYPE_LABEL[item.type])}
+                    </Badge>
                   </div>
-                  {Array.isArray(item.authors) && item.authors.length > 0 && (
-                    <Card.Subtitle className="mb-2 text-muted small">
-                      {item.authors.join(", ")}
-                    </Card.Subtitle>
+                  {item.authors.length > 0 && (
+                    <Card.Subtitle className="mb-1 small">{item.authors.join(", ")}</Card.Subtitle>
                   )}
-                  <div className="d-flex justify-content-between align-items-center small mb-1 flex-wrap gap-2">
-                    <Card.Text className="mb-0 text-muted">
-                      {item.date}
-                      {item.country && ` · ${item.country}`}
-                      {item.institute && ` · ${item.institute}`}
+                  {item.meta && (
+                    <Card.Text className="small text-muted mb-1">{item.meta}</Card.Text>
+                  )}
+                  {lang === "ko" && item.summary.length > 0 && (
+                    <Card.Text as="div" className="small text-muted mb-1">
+                      <ul className="mb-0 ps-3">
+                        {item.summary.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
                     </Card.Text>
-                    {item.source && (
-                      <a
-                        href={item.source}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="small"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <Icon icon="mdi:open-in-new" /> View Source
-                      </a>
-                    )}
-                  </div>
-                  {(item.TLDR || item.abstract) && (() => {
-                    const raw = (item.TLDR || item.abstract) || "";
-                    const lines = raw.split(/\r?\n/).map((l) => l.replace(/^\s*-\s*/, "").trim()).filter(Boolean);
-                    if (lines.length === 0) return null;
-                    return (
-                      <Card.Text as="div" className="small text-muted mb-1">
-                        <ul className="mb-0 ps-3">
-                          {lines.map((line, i) => (
-                            <li key={i}>{line}</li>
-                          ))}
-                        </ul>
-                      </Card.Text>
-                    );
-                  })()}
+                  )}
+                  {(item.slug || item.url) && (
+                    <div className="d-flex flex-wrap gap-3 small">
+                      {item.slug && (
+                        <Link to={`/Archive/item/${item.slug}`}>{t(messages.achSummary)}</Link>
+                      )}
+                      {item.url && (
+                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                          <Icon icon="mdi:open-in-new" /> {t(messages.achSource)}
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </Card.Body>
               </Card>
             </Col>
           ))}
         </Row>
-        {filtered.length === 0 && (
-          <p className="text-center text-muted">
-            No achievements in this category.
-          </p>
-        )}
+        {shown.length === 0 && <p className="text-center text-muted">{t(messages.achEmpty)}</p>}
       </Container>
       <ScrollToTopButton />
     </main>

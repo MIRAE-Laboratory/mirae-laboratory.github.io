@@ -37,6 +37,8 @@
 - 방문자가 메뉴의 언어 버튼을 누르면 그 선택이 우선하고 다음 방문에도 유지됩니다.
 - 주소 끝에 `?lang=en` 또는 `?lang=ko` 를 붙이면 그 언어로 열립니다. (예: `https://miraelab.ai/Research?lang=en`)
 - 메뉴·제목 같은 고정 문구는 `src/i18n.js` 에 있습니다.
+- Professor 페이지의 영어 내용은 `professor.md` 맨 아래 `en:` 블록에 있습니다. 위쪽 목록에 항목을 추가하면 `en:` 의 같은 목록에도 영어로 한 줄 추가합니다. (추가하지 않으면 영어 화면에는 그 항목이 나오지 않습니다. `en:` 에 없는 목록은 위쪽 내용이 그대로 나옵니다.)
+- Professor 페이지 아래쪽 구역(경력·논문·특허 등)은 처음부터 모두 펼쳐져 있습니다. 바꾸려면 `src/pages/Professor.jsx` 의 `OPEN_SECTIONS` 를 고칩니다.
 
 ### 그림 넣는 법
 
@@ -101,8 +103,12 @@ researchAreas:
 
 ## Achievements 페이지
 
-Archive의 모든 항목 중에서 `authors` 필드에 "Hogeon Seo" 또는 "서호건"이 포함된 항목만 Achievements 페이지에 표시됩니다.
-카테고리는 동적으로 추출되어 필터링 메뉴로 표시됩니다.
+Professor 페이지와 같은 목록(`professor.md` 의 논문·특허·프로그램·수상·저서)을 최신순으로 모두 보여줍니다.
+`professor.md` 의 목록만 고치면 Achievements 도 함께 바뀝니다.
+
+- Archive 글(`archive/*.md`) 가운데 `authors` 에 "Hogeon Seo" 또는 "서호건"이 있고, 목록의 논문과 제목이나 `source` 링크가 같은 글은 그 논문 카드에 요약(`tldr`)과 "소개 글 보기" 링크로 붙습니다.
+- 위쪽 분류 버튼(전체·논문·특허·프로그램·수상·저서)으로 걸러 볼 수 있습니다.
+- 영어 화면에서는 `professor.md` 의 `en:` 아래 목록을 쓰고, 한글 요약은 숨깁니다.
 
 ---
 

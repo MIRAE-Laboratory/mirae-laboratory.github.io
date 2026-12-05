@@ -115,6 +115,10 @@ function buildProfessor() {
     contributions: arr(frontmatter.contributions),
     media: arr(frontmatter.media),
   };
+  // 영어 화면용 내용. en 아래에 적은 항목만 영어로 바뀌고, 적지 않은 항목은 위의 내용이 그대로 나온다.
+  if (frontmatter.en && typeof frontmatter.en === "object") {
+    out.en = frontmatter.en;
+  }
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2), "utf8");

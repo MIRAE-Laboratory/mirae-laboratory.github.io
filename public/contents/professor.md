@@ -388,6 +388,297 @@ media:
   - "데이터 갖고 노는 젊은 과학자, 뚝심으로 원전에 AI 적용, 헬로디디 (2023.05.17) https://www.hellodd.com/news/articleView.html?idxno=100541"
   - "인공지능과 융합된 원자력 더 안전해질 수 있을까, 인사이트N파워 (2022.07.12) https://www.inpnews.kr/news/articleView.html?idxno=3403"
   - "[ICROS 2021] 신진연구자 세션3, 로봇신문 (2021.06.24) http://m.irobotnews.com/news/articleView.html?idxno=25371"
+
+# ───────── 영어 화면용 내용 ─────────
+# 접속자가 영어 화면으로 볼 때 위의 같은 이름 항목 대신 아래 내용이 나옵니다.
+# 여기에 적지 않은 항목(연구분야, 논문 목록 등)은 위의 내용이 그대로 나옵니다.
+# 위 목록에 항목을 추가하면 아래 같은 목록에도 영어로 한 줄 추가해 주세요.
+en:
+  title1: "Korea Atomic Energy Research Institute (KAERI) · Applied Artificial Intelligence Section · Head"
+  title2: "University of Science and Technology (UST) · Artificial Intelligence · Associate Professor (Head of Major)"
+  title3: "Korea Institute of Human Resources Development in Science and Technology (KIRD) · Domain-specific AI Applications · Visiting Professor"
+  title4: "The Korean Society for Nondestructive Testing (KSNT) · Director of International Affairs; Committee Member, Nuclear Division and Laser Ultrasonics Division; Editorial Board Member"
+  title5: "AIFrenz · AI Work Innovation Research Group · Vice Chair"
+  education:
+    -
+      period: "2026.05 - Present"
+      role: "Visiting Professor · Domain-specific AI Applications"
+      org: "Korea Institute of Human Resources Development in Science and Technology (KIRD)"
+    -
+      period: "2025.09 - Present"
+      role: "Vice Chair · AI Work Innovation Research Group"
+      org: "AIFrenz"
+    -
+      period: "2023.03 - Present"
+      role: "Associate Professor · Artificial Intelligence"
+      org: "University of Science and Technology (UST)"
+    -
+      period: "2020.01 - Present"
+      role: "Director of International Affairs; Committee Member, Nuclear Division and Laser Ultrasonics Division; Editorial Board Member"
+      org: "The Korean Society for Nondestructive Testing (KSNT)"
+    -
+      period: "2019.12 - Present"
+      role: "Head"
+      org: "Korea Atomic Energy Research Institute (KAERI), Applied Artificial Intelligence Section"
+    -
+      period: "2018.02 - 2019.11"
+      role: "Postdoctoral Researcher"
+      org: "Gwangju Institute of Science and Technology (GIST), Artificial Intelligence Laboratory, Prof. Kyoobin Lee"
+    -
+      period: "2013.03 - 2018.02"
+      role: "Ph.D. · Mechanical Convergence Engineering"
+      org: "Hanyang University, Intelligent Sensing & Non-Destructive Evaluation Laboratory, Prof. Kyung-Young Jhang"
+    -
+      period: "2006.03 - 2013.02"
+      role: "B.E. · Mechanical Engineering"
+      org: "Hanyang University"
+  awards:
+    - "2026.11 Commendation - Contribution to Strengthening the AI Capabilities of Scientists and Engineers (President of KIRD)"
+    - "2026.09 Honorable Mention - MSIT Contest for Best Practices in AI Data Utilization (Deputy Prime Minister and Minister of Science and ICT)"
+    - "2024.12 President's Commendation - 2024 UST Excellent Lecture Award (University of Science and Technology)"
+    - "2024.10 Best Paper Award - 2023 Journal of the Korean Society for Nondestructive Testing (KSNT)"
+    - "2024.10 Outstanding Reviewer Award - 2023 Journal of the Korean Society for Nondestructive Testing (KSNT)"
+    - "2024.06 Best Presentation Award - PHM Korea 2024 (Korean Society for Prognostics and Health Management)"
+    - "2024.05 The Young Achiever Award - 20th World Conference on Non-Destructive Testing (ICNDT)"
+    - "2023.12 Best Poster Award - KSNT 2023 Fall Conference (KSNT)"
+    - "2023.05 Best Paper Award - 2022 Journal of the Korean Society for Nondestructive Testing (KSNT)"
+    - "2023.04 2023 KIRD Best Teaching Award (KIRD)"
+    - "2022.07 Best Paper Award - Applied Artificial Intelligence Conference 2022 (AIFrenz)"
+    - "2022.05 2021 KIRD Best Teaching Award (KIRD)"
+    - "2022.05 Best Paper Award - 2021 Journal of the Korean Society for Nondestructive Testing (KSNT)"
+    - "2021.07 Best Paper Presentation Award - KSNT 2021 Spring Conference (KSNT)"
+    - "2021.06 Outstanding Young Researcher Award - 36th ICROS Annual Conference (Institute of Control, Robotics and Systems)"
+    - "2020.11 Honorable Mention Award - 5th KSME-SEMES Open Innovation Challenge (Korean Society of Mechanical Engineers)"
+    - "2019.11 Best Paper Award - KISM 2019 Fall Conference (Korean Institute of Smart Media)"
+    - "2019.01 New Researcher Award - 14th Korea Robotics Society Annual Conference, KRoC 2019 (Korea Robotics Society)"
+    - "2013.03 - 2018.02 Global Ph.D. Fellowship (National Research Foundation of Korea)"
+    - "2012.05 Capstone Design in Mechanical Engineering - Alumni Association President's Award (Hanyang University)"
+  careerTeaching:
+    -
+      period: "2023.07 - Present"
+      role: "AI Model Search with AutoML Course"
+      org: "KIRD"
+    -
+      period: "2023.02 - Present"
+      role: "Career Development Self-design Mentoring for Graduate Students in Science and Engineering"
+      org: "KIRD"
+    -
+      period: "2022.05 - Present"
+      role: "AI Application Courses and Expert Consulting for Medical Science, Bio, Chemistry, Drug Discovery, Robotics, and Manufacturing"
+      org: "KIRD"
+    -
+      period: "2023.08"
+      role: "Mentor, 2023 K-water Public Water Big Data Contest"
+      org: "Chungnam National University"
+    -
+      period: "2021.12 - 2022.01"
+      role: "Subject-matter Expert, Micro-learning Deep Learning Content for AI Basics and Applications"
+      org: "KIRD"
+    -
+      period: "2021.10 - 2021.11"
+      role: "Instructor, Digital Transformation Expert Course (Chemistry, Healthcare)"
+      org: "KIRD"
+    -
+      period: "2021.09"
+      role: "Lecturer, AI Hub Training (Developing Regression Models through Deep Learning of Time-series Data)"
+      org: "KAERI"
+    -
+      period: "2019.02 - 2019.06"
+      role: "Tutor, SDSA Data Science Technical & Non-technical Courses"
+      org: "Saltlux, Inc."
+    -
+      period: "2013.08 - 2017.08"
+      role: "Lecturer, Sensors and Measurement Engineering"
+      org: "Hanyang University, Automotive Electronics Technology Education Center"
+  careerTransfer:
+    -
+      period: "2014.04 - 2014.10"
+      title: "Technology Transfer on Nondestructive Testing of Sediments in PVC Pipes"
+      org: "Samsung Electronics"
+  careerRnd:
+    -
+      period: "2026.07 - Present"
+      title: "Development of an Intelligent Agent-based Multi-modal Nondestructive Evaluation System for Next-generation Nuclear Core Components"
+      org: "Ministry of Science and ICT"
+    -
+      period: "2026.01 - Present"
+      title: "Development of an Agentic AI-based SMR Operation Support System"
+      org: "Ministry of Science and ICT"
+    -
+      period: "2024.07 - Present"
+      title: "Development of AI-based Simulation Acceleration Technology"
+      org: "Ministry of Science and ICT"
+    -
+      period: "2024.01 - 2025.12"
+      title: "Research on Fundamental Technologies for Improving the Applicability of AI in Nuclear Energy"
+      org: "KAERI"
+    -
+      period: "2023.07 - 2025.12"
+      title: "Development of Data-driven Predictive Diagnostics and Asset Management Technology for Key Equipment in Nuclear Fuel Cycle Facilities"
+      org: "KAERI"
+    -
+      period: "2023.06 - 2026.02"
+      title: "Development of Ultrasonic Nondestructive Testing and Evaluation Technology for Defect Detection Using Meta-learning Based on Wave Propagation Surrogate Models"
+      org: "Ministry of Science and ICT"
+    -
+      period: "2023.01 - 2025.12"
+      title: "Development of Predictive Diagnostics and Asset Management Technology for HANARO Secondary Cooling Pumps"
+      org: "KAERI"
+    -
+      period: "2022.10 - 2023.10"
+      title: "Convergence Cluster for Developing Digital Twins for AI-based Real-time Multidisciplinary Computational Mechanics Analysis and Design"
+      org: "Ministry of Science and ICT"
+    -
+      period: "2020.01 - 2023.12"
+      title: "Establishment of an Intelligent Operation Platform for HANARO and Research Facilities"
+      org: "KAERI"
+    -
+      period: "2020.04 - 2022.12"
+      title: "Development of Deep Learning-based Intelligent Defect Detection and Predictive Diagnostics for Pressure Systems"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2020.04 - 2022.12"
+      title: "Development of Quantitative Long-term Integrity Assessment Technology for Disposal Structures Using Damage Evolution Characteristics"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2021.01 - 2022.06"
+      title: "Development of a Deep Learning Solver to Reduce Topology Optimization Iterations"
+      org: "Hyundai Motor Company"
+    -
+      period: "2021.05 - 2022.04"
+      title: "Fusion of Ultrasonic and Electromagnetic Sensing for Visualizing Shadow Regions of Laser Scans"
+      org: "KAERI"
+    -
+      period: "2020.04 - 2022.03"
+      title: "Development of 3D Spatial Information Processing Technology for Nuclear Facility Decommissioning"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2013.07 - 2018.02"
+      title: "Development of Linear/Nonlinear Hybrid Ultrasonic Technology for Precise Diagnosis of Hidden Damage in Industrial Structural Materials"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2013.03 - 2018.02"
+      title: "Evaluation of Material Property Changes Using Nonlinear Frequency Characteristics of Laser-generated Surface Waves"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2020.07 - 2020.12"
+      title: "Preliminary Study on Visualizing Shadow Regions of Laser Scans Using Ultrasonic Diffraction Synthetic Aperture Imaging"
+      org: "KAERI"
+    -
+      period: "2020.02 - 2020.12"
+      title: "AI Specialized Company Capacity Building Program (Track 2: AI Solution and Pilot Development)"
+      org: "LinkGenesis Co., Ltd."
+    -
+      period: "2020.01 - 2020.12"
+      title: "Enhancing HANARO Operational Stability Using Intelligent Computing Technology"
+      org: "KAERI"
+    -
+      period: "2020.04 - 2020.06"
+      title: "Development of Automated History Tracking Technology for Low- and Intermediate-level Radioactive Waste Drums and Small Packages"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2019.12 - 2020.05"
+      title: "Preliminary Study on Applying Intelligent Computing Technology to the Nuclear Field"
+      org: "KAERI"
+    -
+      period: "2019.04 - 2019.11"
+      title: "Development of AI Technology that Understands Unstructured Multi-modal Information from Assembly Manuals to Generate and Verify Task Plans for Furniture Assembly in Real and Virtual Environments"
+      org: "Ministry of Science and ICT"
+    -
+      period: "2019.04 - 2019.11"
+      title: "Development of AI-based Shape Recognition Technology for Mold Parts"
+      org: "Samsung Electronics"
+    -
+      period: "2019.04 - 2019.11"
+      title: "Deep Learning-based Voice Detection for Sound-to-Haptic Conversion"
+      org: "Dongwoon Anatech"
+    -
+      period: "2019.03 - 2019.11"
+      title: "Development of Intelligent UI/UX Technology for AR Glasses-based Docent Services"
+      org: "Ministry of Culture, Sports and Tourism"
+    -
+      period: "2019.01 - 2019.02"
+      title: "Development of Assistive Technology for Older and Vulnerable People"
+      org: "GIST"
+    -
+      period: "2018.03 - 2019.11"
+      title: "AI-based Sleep Analysis and Sleep Apnea Diagnosis Algorithms"
+      org: "GIST"
+    -
+      period: "2017.04 - 2018.02"
+      title: "Development of Ultrasonic Nondestructive Evaluation Technology for Residual Stress in Aluminum"
+      org: "Samsung Electronics"
+    -
+      period: "2016.03 - 2016.11"
+      title: "Development of a Laser Ultrasonic Evaluation System for Diagnosing Near-surface Defects"
+      org: "Samsung Electronics"
+    -
+      period: "2014.02 - 2014.06"
+      title: "Technical Consulting on Defect and Material Property Measurement Using Nondestructive Testing"
+      org: "Samsung Electronics"
+    -
+      period: "2012.11 - 2012.12"
+      title: "Analysis of Damage Caused by High-power Lasers"
+      org: "Agency for Defense Development"
+    -
+      period: "2012.07 - 2013.06"
+      title: "Development of Nonlinear Ultrasonic Technology for Diagnosing Ultra-fine Material Damage"
+      org: "National Research Foundation of Korea"
+    -
+      period: "2012.04 - 2012.10"
+      title: "Development of Laser-based Nonlinear Surface Wave Technology for Early Diagnosis of Damage in Nuclear Power Plant Equipment"
+      org: "Korea Institute of Energy Technology Evaluation and Planning (KETEP)"
+  patents:
+    - "Decision to grant (2026) Electronic Device and Method for Generating Geometry Based on Dynamic Residual Targets"
+    - "Decision to grant (2026) System and Method for Interaction among Multiple Agents Deployed in Partitioned Regions of a Virtual Space"
+    - "10-3043158 (2026) Artificial Intelligence-based Collaboration System and Method"
+    - "10-2904408 (2025) Electronic Device and Method for Controlling Sampling of Physics-informed Neural Networks"
+    - "10-2832255 (2025) Method and Apparatus for Processing Point Cloud Data"
+    - "10-2791079 (2025) Method and System for Adaptive Data Augmentation Training for Shape Classification"
+    - "10-2773449 (2025) Apparatus and Method for Self-Learning Based on Feedback Data"
+    - "10-2751376 (2025) Device and Method for Generating Query"
+    - "10-2717776 (2024) Method and Apparatus for Detecting Anomaly Based on Deep Learning Considering Uncertainty"
+    - "10-2316389 (2021) Method for Estimating Coordinates of Virtual Object"
+    - "10-2249237 (2021) Method for Acquiring Physical Status Information Using Non-contact Sensor"
+    - "10-2133314 (2020) Method for Optimizing Sleep"
+    - "10-1883987 (2018) Imaging Device Using Non-linear Property of Ultrasonic Wave and Method for the Same"
+    - "10-1719433 (2017) Slit Mask for generating Laser-generated Surface Wave using Elastic Tube"
+    - "10-1719434 (2017) Slit Mask for generating Laser-generated Surface Wave using Screen of Folding Fan Shape"
+    - "10-1550706 (2015) Thickness Meter using Ultrasonic Wave and Thickness Measuring Method of the Same"
+  software:
+    - "C-2024-048683 Neural Network Training and Inference for Restoring Lost Multi-channel Signals"
+    - "C-2024-046969 Large Language Model-based Control Program for Ultrasonic Propagation Simulation"
+    - "C-2024-041140 Physics-informed Neural Network Training and Analysis for Static Fluid Behavior"
+    - "C-2022-040789 Deep Learning Inference Program for Video-based Leakage and Vibration Visualization and Person Detection"
+    - "C-2022-038012 Reinforcement Learning Program Based on Multi-channel Time-series Data Generation Simulation"
+    - "C-2022-038010 Virtual Data Generation Program for Multi-channel Acoustic Signals"
+    - "C-2022-018450 Deep Learning Model Training Program for 3D Source Localization Based on Multi-channel Acoustic Emission Signals"
+    - "C-2022-004300 Program for Generating and Saving Isometric, Front, Side, and Top Projection Images of Point Clouds"
+    - "C-2022-004299 3D Visualization Program for 2D Ultrasonic and Electromagnetic Scan Data"
+    - "C-2021-057300 3D Printer-based 3-axis Air-coupled Ultrasonic Scanning Program"
+    - "C-2021-048295 CNN-based Crack Source Localization Program for Radioactive Waste Disposal Structures"
+    - "C-2021-045328 Pipeline Code for Developing Deep Learning-based Anomaly Detection Models"
+    - "C-2020-040862 Program for Comparing Pixel-level RGB Variation and Frequency Characteristics of Videos"
+  books:
+    - "Discovering the Difference with AI (AI Series, in Korean) · Hogeon Seo · Communication Books (2025.02.03) https://www.yes24.com/Product/Goods/142072097"
+  contributions:
+    - "Effective AI Application Strategies Considering Domain Expertise in Engineering, Journal of the KSME (2022) https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11139707"
+    - "Future Technologies and Megatrends Previewed at CES 2022, Journal of KSNVE (2022) https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE11049116"
+    - "The 5th International Symposium on Laser-Ultrasonics and Advanced Sensing (LU 2016), Journal of the Korean Society for Nondestructive Testing (2016) https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE07082445"
+    - "The 13th International Far East Forum on Nondestructive Evaluation/Testing (FENDT 2016), Journal of the Korean Society for Nondestructive Testing (2016) https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE07053556"
+  media:
+    - "UST Honors Outstanding Faculty, Students, and Academic Staff, ETNews (2024.12.23) https://www.etnews.com/20241223000402"
+    - "The Korean Society for Nondestructive Testing Holds Its Fall Conference, Gas News (2024.11.01) https://www.gasnews.com/news/articleView.html?idxno=117526"
+    - "Changwon National University Holds a Special Lecture to Strengthen Major Competencies at the USG Shared Graduate School, University Journal (2024.08.20)"
+    - "How Is Your Sleep? AI Reveals the Keys to Sound Sleep, HiTech Information (2023.12.13) https://www.hitech.co.kr/news/articleView.html?idxno=24090"
+    - "How Is Your Sleep? AI Reveals the Keys to Sound Sleep, AI Times (2023.12.12) https://www.aitimes.com/news/articleView.html?idxno=155802"
+    - "GIST Classifies Sleep Stages with World-class Accuracy Using AI, Newsis (2023.12.12)"
+    - "AI Analyzes Sleep Biosignals to Find the Keys to Sound Sleep, Chosun Biz (2023.12.12) https://biz.chosun.com/science-chosun/technology/2023/12/12/O75KJO2KEJEDFBLUQUCCTGJ2UM/"
+    - "What Are the Keys to Sound Sleep Revealed by AI?, University Journal (2023.12.12)"
+    - "AI Analyzes Sleep to Find the Keys to Sound Sleep, Gwangju Maeil Shinmun (2023.12.12)"
+    - "A Young Scientist Who Plays with Data Brings AI to Nuclear Power with Persistence, HelloDD (2023.05.17) https://www.hellodd.com/news/articleView.html?idxno=100541"
+    - "Can Nuclear Power Combined with AI Become Safer?, Insight N Power (2022.07.12) https://www.inpnews.kr/news/articleView.html?idxno=3403"
+    - "[ICROS 2021] Young Researcher Session 3, Robot Newspaper (2021.06.24) http://m.irobotnews.com/news/articleView.html?idxno=25371"
 ---
 
 본문이 필요하면 이 아래에 마크다운을 작성할 수 있습니다.
